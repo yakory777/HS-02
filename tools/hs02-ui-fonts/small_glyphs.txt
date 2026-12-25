@@ -1,0 +1,175 @@
+; Hand-drawn glyphs for the small faces. gen_modern_font.py uses these instead of the font file.
+; Label and Menu are Ark Pixel and only need the characters it lacks; Value is auto-hinted Inter,
+; whose curves and dense letters clot at this size.
+;
+; Drawing rules (they keep curves and diagonals as light as the straight stems):
+;   * steps touch corner to corner only: no pixel that touches both sideways and up/down
+;   * bowls leave a stem through a notch ("#.##" over "##..#")
+;   * letters with several bars or arches (S 8 B e m ...) are wider than H / o
+;
+; [Face], then per glyph a header "= characters [below=N] [x=N] [adv=N]" and its rows.
+;   below  rows under the baseline (negative: raised above it), default 0
+;   x      left bearing, default 1        adv  pen advance, default x + width + 1
+
+[Label]
+
+= › below=-1
+#..
+.#.
+..#
+.#.
+#..
+
+= − below=-2 x=0 adv=6
+#####
+
+[Menu]
+
+= › below=-1
+#..
+.#.
+..#
+.#.
+#..
+
+= − below=-3 x=0 adv=6
+#####
+
+[Value]
+
+= %
+.###.....#..
+#...#...#...
+#...#...#...
+#...#..#....
+.###...#....
+.....#......
+....#..###..
+....#.#...#.
+...#..#...#.
+...#..#...#.
+..#....###..
+
+= 1 x=0 adv=7
+...##
+..###
+.#.##
+#..##
+...##
+...##
+...##
+...##
+...##
+...##
+...##
+
+= 2
+..####..
+.##..##.
+##....##
+......##
+......##
+.....##.
+....##..
+...##...
+..##....
+.##.....
+########
+
+= 3
+..####..
+.##..##.
+##....##
+......##
+.....##.
+...###..
+.....##.
+......##
+##....##
+.##..##.
+..####..
+
+= 4
+.....##.
+....###.
+...####.
+..##.##.
+..##.##.
+.##..##.
+##...##.
+########
+.....##.
+.....##.
+.....##.
+
+= 5
+#######.
+##......
+##......
+##......
+######..
+.....##.
+......##
+......##
+##....##
+.##..##.
+..####..
+
+= 6
+..####..
+.##..##.
+##......
+##......
+##.###..
+###..##.
+##....##
+##....##
+##....##
+.##..##.
+..####..
+
+= 7
+########
+......##
+......##
+.....##.
+.....##.
+....##..
+....##..
+...##...
+...##...
+..##....
+..##....
+
+= 8
+..#####..
+.##...##.
+##.....##
+.##...##.
+..#####..
+.##...##.
+##.....##
+##.....##
+##.....##
+.##...##.
+..#####..
+
+= 9
+..####..
+.##..##.
+##....##
+##....##
+##....##
+.##..###
+..###.##
+......##
+......##
+.##..##.
+..####..
+
+= ° below=-6
+.###.
+#...#
+#...#
+#...#
+.###.

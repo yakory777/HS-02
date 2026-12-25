@@ -17,7 +17,7 @@
 
 **Что внутри**
 
-- 🎨 **Новый цветной интерфейс** на всех повседневных экранах: ожидание, нагрев, готов, остывание, сон, настройки, калибровка, предупреждения. Шрифт Inter с двухуровневым сглаживанием.
+- 🎨 **Новый цветной интерфейс** на всех повседневных экранах: ожидание, нагрев, готов, остывание, сон, настройки, калибровка, предупреждения. Крупные цифры — шрифт Inter с двухуровневым сглаживанием, мелкий текст — пиксельный Ark Pixel.
 - 🕹️ **Управление как у FNIRSI**:
   - OK включает нагрев;
   - +/− меняют температуру, при удержании ускоряются;
@@ -171,7 +171,7 @@ ls Hexfile/*_firmware.bin                  # этот файл и прошива
 Все строки цветного интерфейса лежат в [`Hs02UiStrings.hpp`](source/Core/Threads/UI/drawing/color_160x80/Hs02UiStrings.hpp): одна строка — английский и русский вариант. В прошивку попадают только используемые символы, поэтому после правки текста пересобери шрифты:
 
 ```bash
-pip install pillow
+pip install freetype-py
 python3 tools/hs02-ui-fonts/gen_modern_font.py
 ```
 
@@ -192,7 +192,7 @@ tools/hs02-wasm-preview/render_docs.sh     # нужны g++ и Pillow, пише�
 
 Экраны состоят из горизонтальных полос: статус, значение, шкала, подвал. Поэтому драйвер дисплея получил отдельную палитру **на каждую полосу** ([`ColorBand.hpp`](source/Core/Drivers/ColorBand.hpp), `LCD::setColorBands`). В каждой полосе свои 4 цвета, и этого хватает на чёрный, белый, серый, цвет состояния и его приглушённый оттенок без дополнительной памяти.
 
-Текст набран шрифтом Inter. При сборке он растеризуется в 2-битные глифы (сплошные пиксели + край), край рисуется тусклым цветом — получается дешёвое сглаживание.
+Шрифты заранее растеризованы в 2-битные глифы. Крупная температура набрана шрифтом Inter, её край рисуется тусклым цветом — получается дешёвое сглаживание. Мелкий текст — пиксельный шрифт Ark Pixel, без края.
 </details>
 
 <details>
@@ -251,7 +251,7 @@ Makefile выбирает метку по модели (`FNIRSI_HEADER_TAG`). К
 | `source/Core/Threads/UI/logic/utils/Hs02Controls.*` | +/− как у FNIRSI, пресеты, отложенное сохранение |
 | `source/Core/BSP/Fnirsi/` | поддержка платы: пищалка, напряжение PD, метка загрузчика, модель температуры |
 | `source/Core/Drivers/LCD.*`, `ColorBand.hpp` | драйвер ST7735 с палитрами по полосам |
-| `tools/hs02-ui-fonts/` | генератор шрифтов (Inter, SIL OFL) |
+| `tools/hs02-ui-fonts/` | генератор шрифтов (Inter и Ark Pixel, SIL OFL) |
 | `tools/hs02-wasm-preview/` | превью интерфейса и рендер скриншотов |
 
 Заметки разработчика (факты о железе, подводные камни): [`DEVELOPMENT.md`](DEVELOPMENT.md). История изменений: [`CHANGELOG.md`](CHANGELOG.md).
@@ -272,7 +272,8 @@ Makefile выбирает метку по модели (`FNIRSI_HEADER_TAG`). К
 - [**ok2cm/IronOS**](https://github.com/ok2cm/IronOS) — цветной UI 160×80, PID, логотип, кнопка OK
 - [**MYMDO/IronOS-FNIRSI-HS-02B**](https://github.com/MYMDO/IronOS-FNIRSI-HS-02B) — поддержка HS-02B, разбор калибровки, исправления ШИМ. Его исходный README сохранён в [`Documentation/upstream-fork`](Documentation/upstream-fork/README.uk.md)
 - Шрифт [**Inter**](https://github.com/rsms/inter) — Rasmus Andersson (SIL OFL 1.1)
+- Пиксельный шрифт [**Ark Pixel**](https://github.com/TakWolf/ark-pixel-font) — TakWolf (SIL OFL 1.1)
 
 ## Лицензия
 
-[GNU GPLv3](LICENSE), как у IronOS. FreeRTOS, SDK производителя и шрифт Inter остаются под своими лицензиями ([`tools/hs02-ui-fonts/OFL.txt`](tools/hs02-ui-fonts/OFL.txt)). Проект не связан с FNIRSI.
+[GNU GPLv3](LICENSE), как у IronOS. FreeRTOS, SDK производителя и шрифты Inter и Ark Pixel остаются под своими лицензиями ([`OFL.txt`](tools/hs02-ui-fonts/OFL.txt), [`OFL-ArkPixel.txt`](tools/hs02-ui-fonts/OFL-ArkPixel.txt)). Проект не связан с FNIRSI.

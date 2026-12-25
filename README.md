@@ -17,7 +17,7 @@ A custom [IronOS](https://github.com/Ralim/IronOS) firmware for the **FNIRSI HS-
 
 **What you get**
 
-- 🎨 **A new colour UI** for every everyday screen: standby, heating, ready, cooling, sleep, settings, calibration and warnings, drawn with the Inter typeface and two-level anti-aliasing.
+- 🎨 **A new colour UI** for every everyday screen: standby, heating, ready, cooling, sleep, settings, calibration and warnings, drawn with the Inter typeface (large digits, two-level anti-aliasing) and the Ark Pixel font (small text).
 - 🕹️ **FNIRSI-style controls**: OK starts heating, +/− change the target (held: accelerating), OK cycles three presets, hold OK to stop or open the settings.
 - ⚙️ **Clear settings menu**: Sleep / Tip / System / Advanced, in English or Russian (switchable at any time), with live preview of brightness and sound.
 - 🌡️ **3-point tip calibration** (150 / 250 / 350 °C) against a tip thermometer, stored in the stock format, with the factory values kept for a one-click reset.
@@ -162,7 +162,7 @@ Any `Translations/translation_*.json` language can be built for the classic Iron
 All colour-UI strings live in [`Hs02UiStrings.hpp`](source/Core/Threads/UI/drawing/color_160x80/Hs02UiStrings.hpp), one line per string with the English and Russian text. Only the glyphs actually used are embedded, so after editing text regenerate the font tables:
 
 ```bash
-pip install pillow
+pip install freetype-py
 python3 tools/hs02-ui-fonts/gen_modern_font.py
 ```
 
@@ -179,7 +179,7 @@ There is also an interactive browser preview (WebAssembly, needs Emscripten): se
 <details>
 <summary><b>Colour on a 2-bit framebuffer</b></summary>
 
-The ST7735 frame is kept as 2 bits per pixel (3.2 KB of the MCU's 24 KB RAM), i.e. only 4 colours. The screens are laid out in horizontal rows (status pill · value · bar · footer), so the LCD driver gets a palette **per row band** ([`ColorBand.hpp`](source/Core/Drivers/ColorBand.hpp), `LCD::setColorBands`). Each band has its own 4 colours, enough for black, white, grey, the state colour and its tint without extra RAM. Text is Inter rendered at build time to 2-bit glyphs (solid + edge), with the edge painted in a dim colour for cheap anti-aliasing.
+The ST7735 frame is kept as 2 bits per pixel (3.2 KB of the MCU's 24 KB RAM), i.e. only 4 colours. The screens are laid out in horizontal rows (status pill · value · bar · footer), so the LCD driver gets a palette **per row band** ([`ColorBand.hpp`](source/Core/Drivers/ColorBand.hpp), `LCD::setColorBands`). Each band has its own 4 colours, enough for black, white, grey, the state colour and its tint without extra RAM. Fonts are pre-rendered to 2-bit glyphs. The big temperature is Inter with an edge painted in a dim colour for cheap anti-aliasing; small text is Ark Pixel, a bitmap font, without edges.
 </details>
 
 <details>
@@ -216,7 +216,7 @@ The CH224K sink is configured by the MCU through CFG2/CFG3 (PB7/PB6), with CFG1 
 | `source/Core/Threads/UI/logic/utils/Hs02Controls.*` | FNIRSI-style +/−, presets, deferred saving |
 | `source/Core/BSP/Fnirsi/` | board support: buzzer, PD voltage, bootloader flag, temperature model |
 | `source/Core/Drivers/LCD.*`, `ColorBand.hpp` | ST7735 driver with per-row palettes |
-| `tools/hs02-ui-fonts/` | font generator (Inter, SIL OFL) |
+| `tools/hs02-ui-fonts/` | font generator (Inter and Ark Pixel, SIL OFL) |
 | `tools/hs02-wasm-preview/` | UI preview + screenshot renderer |
 
 Developer notes (hardware facts, gotchas): [`DEVELOPMENT.md`](DEVELOPMENT.md). Changes: [`CHANGELOG.md`](CHANGELOG.md).
@@ -237,7 +237,8 @@ Built on the shoulders of:
 - [**ok2cm/IronOS**](https://github.com/ok2cm/IronOS): colour 160×80 UI, PID, boot logo, OK button
 - [**MYMDO/IronOS-FNIRSI-HS-02B**](https://github.com/MYMDO/IronOS-FNIRSI-HS-02B): HS-02B support, calibration RE, PWM fixes (its original README is kept in [`Documentation/upstream-fork`](Documentation/upstream-fork/README.uk.md))
 - [**Inter**](https://github.com/rsms/inter) typeface by Rasmus Andersson (SIL OFL 1.1)
+- [**Ark Pixel**](https://github.com/TakWolf/ark-pixel-font) pixel font by TakWolf (SIL OFL 1.1)
 
 ## License
 
-[GNU GPLv3](LICENSE), like IronOS. FreeRTOS, the vendor SDK and the Inter font keep their own licenses ([`tools/hs02-ui-fonts/OFL.txt`](tools/hs02-ui-fonts/OFL.txt)). Not affiliated with FNIRSI.
+[GNU GPLv3](LICENSE), like IronOS. FreeRTOS, the vendor SDK and the Inter and Ark Pixel fonts keep their own licenses ([`OFL.txt`](tools/hs02-ui-fonts/OFL.txt), [`OFL-ArkPixel.txt`](tools/hs02-ui-fonts/OFL-ArkPixel.txt)). Not affiliated with FNIRSI.
